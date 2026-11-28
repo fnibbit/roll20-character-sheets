@@ -83,27 +83,27 @@
 		});
 	});
 
-	on('change:hiddencurrentdexterity change:addeddefense change:armordefense change:shielddefense sheet:opened', function(){
-		getAttrs(["hiddenCurrentDexterity", "addedDefense", "armorDefense", "shieldDefense"], function(values){
-			if (values.shieldDefense.startsWith("+")) {
-				values.shieldDefense = values.shieldDefense.substring(1);
+	on('change:hiddencurrentdexterity change:addedevasion change:armorevasion change:shieldevasion sheet:opened', function(){
+		getAttrs(["hiddenCurrentDexterity", "addedEvasion", "armorEvasion", "shieldEvasion"], function(values){
+			if (values.shieldEvasion.startsWith("+")) {
+				values.shieldEvasion = values.shieldEvasion.substring(1);
 			}
-			if (values.armorDefense.startsWith("+")) {
+			if (values.armorEvasion.startsWith("+")) {
 				//if armor start with '+'
-				var defenseBonus = values.armorDefense.substring(1);
+				var evasionBonus = values.armorEvasion.substring(1);
 				setAttrs({
-					hiddenDefense: (parseInt(values.hiddenCurrentDexterity) + parseInt(values.addedDefense) + parseInt(defenseBonus) + parseInt(values.shieldDefense))
+					hiddenEvasion: (parseInt(values.hiddenCurrentDexterity) + parseInt(values.addedEvasion) + parseInt(evasionBonus) + parseInt(values.shieldEvasion))
 				});
 			} else {
 				setAttrs({
-					hiddenDefense: (parseInt(values.armorDefense) + parseInt(values.addedDefense) + parseInt(values.shieldDefense))
+					hiddenEvasion: (parseInt(values.armorEvasion) + parseInt(values.addedEvasion) + parseInt(values.shieldEvasion))
 				});
 			}
 		});
 	});
 
-	on('change:hiddencurrentinsight change:addedmagicdefense change:armorresist change:shieldresist sheet:opened', function(){
-		getAttrs(["hiddenCurrentInsight", "addedMagicDefense", "armorResist", "shieldResist"], function(values) {
+	on('change:hiddencurrentinsight change:addedresolve change:armorresist change:shieldresist sheet:opened', function(){
+		getAttrs(["hiddenCurrentInsight", "addedResolve", "armorResist", "shieldResist"], function(values) {
 			if (values.shieldResist.startsWith("+")) {
 				values.shieldResist = values.shieldResist.substring(1);
 			}
@@ -111,11 +111,11 @@
 				//if magicArmor start with '+'
 				var resistBonus = values.armorResist.substring(1);
 				setAttrs({
-					hiddenMagicDefense: (parseInt(values.hiddenCurrentInsight) + parseInt(values.addedMagicDefense) + parseInt(resistBonus) + parseInt(values.shieldResist))
+					hiddenResolve: (parseInt(values.hiddenCurrentInsight) + parseInt(values.addedResolve) + parseInt(resistBonus) + parseInt(values.shieldResist))
 				});
 			} else {
 				setAttrs({
-					hiddenMagicDefense: (parseInt(values.armorResist) + parseInt(values.addedMagicDefense) + parseInt(values.shieldResist))
+					hiddenResolve: (parseInt(values.armorResist) + parseInt(values.addedResolve) + parseInt(values.shieldResist))
 				});
 			}
 		});
@@ -296,20 +296,20 @@
 				});
 			});
 		} else {
-			getAttrs([equipment+'Name',equipment+'Martial',equipment+'Initiative',equipment+'Defense',equipment+'Resist',equipment+'Description'], function(i) {
-				getAttrs(['repeating_spareequipments_'+rowid+'_spareEquipName','repeating_spareequipments_'+rowid+'_spareEquipMartial','repeating_spareequipments_'+rowid+'_spareEquipInitiative','repeating_spareequipments_'+rowid+'_spareEquipDefense','repeating_spareequipments_'+rowid+'_spareEquipResist','repeating_spareequipments_'+rowid+'_spareEquipDescription','repeating_spareequipments_'+rowid+'_spareEquipType'], function(j) {
+			getAttrs([equipment+'Name',equipment+'Martial',equipment+'Initiative',equipment+'Evasion',equipment+'Resist',equipment+'Description'], function(i) {
+				getAttrs(['repeating_spareequipments_'+rowid+'_spareEquipName','repeating_spareequipments_'+rowid+'_spareEquipMartial','repeating_spareequipments_'+rowid+'_spareEquipInitiative','repeating_spareequipments_'+rowid+'_spareEquipEvasion','repeating_spareequipments_'+rowid+'_spareEquipResist','repeating_spareequipments_'+rowid+'_spareEquipDescription','repeating_spareequipments_'+rowid+'_spareEquipType'], function(j) {
 					if(equipment==j['repeating_spareequipments_'+rowid+'_spareEquipType'].toLowerCase()){
 						setAttrs({
 							['repeating_spareequipments_'+rowid+'_spareEquipName']: i[equipment+'Name'],
 							['repeating_spareequipments_'+rowid+'_spareEquipMartial']: i[equipment+'Martial'],
 							['repeating_spareequipments_'+rowid+'_spareEquipInitiative']: i[equipment+'Initiative'],
-							['repeating_spareequipments_'+rowid+'_spareEquipDefense']: i[equipment+'Defense'],
+							['repeating_spareequipments_'+rowid+'_spareEquipEvasion']: i[equipment+'Evasion'],
 							['repeating_spareequipments_'+rowid+'_spareEquipResist']: i[equipment+'Resist'],
 							['repeating_spareequipments_'+rowid+'_spareEquipDescription']: i[equipment+'Description'],
 							[equipment+'Name']: j['repeating_spareequipments_'+rowid+'_spareEquipName'],
 							[equipment+'Martial']: j['repeating_spareequipments_'+rowid+'_spareEquipMartial'],
 							[equipment+'Initiative']: j['repeating_spareequipments_'+rowid+'_spareEquipInitiative'],
-							[equipment+'Defense']: j['repeating_spareequipments_'+rowid+'_spareEquipDefense'],
+							[equipment+'Evasion']: j['repeating_spareequipments_'+rowid+'_spareEquipEvasion'],
 							[equipment+'Resist']: j['repeating_spareequipments_'+rowid+'_spareEquipResist'],
 							[equipment+'Description']: j['repeating_spareequipments_'+rowid+'_spareEquipDescription']
 						});
@@ -572,7 +572,7 @@
 		<button type="action" class="toggle-button" name="act_classes">Classes</button>
 		<button type="action" class="toggle-button" name="act_magic">Magic</button>
 		<button type="action" class="toggle-button" name="act_journal">Journal</button>
-		<button type="action" class="toggle-button" name="act_ahf">AHF</button>
+		<button type="action" class="toggle-button" name="act_ahf">TBD</button>
 		<button type="action" class="toggle-button" name="act_rolls">Rolls</button>
 	</div>
 	<div class="clearfloat"></div>
@@ -1008,33 +1008,33 @@
 						</div>
 					</div>
 					<div class="charDefenses frame">
-						<label>Initiative and Defenses</label><br/>
+						<label>Speed, Evasion, and Resolve</label><br/>
 						<div class="grid">
 							<div>
-								<div><button type="roll" name="roll_initiativeRoll" value="&{template:Checks} {{charName=@{character_name}}} {{name=Initiative}} {{attrs=[DEX + INS]}} {{total=[[ [[d@{hiddenCurrentDexterity}]][d@{hiddenCurrentDexterity}] + [[d@{hiddenCurrentInsight}]][d@{hiddenCurrentInsight}] + @{initiative}[baseInit] + @{shieldInitiative}[shieldInit] + ?{Modifier|0}[Modifier] ]]}} {{dice1=$[[0]]}} {{dice2=$[[1]]}}">Initiative</button></div>
-								<input type="number" name="attr_initiative" value="(@{addedInitiative}+@{armorInitiative})" disabled />
+								<div><button type="roll" name="roll_speed" value="&{template:Checks} {{charName=@{character_name}}} {{name=Speed}} {{attrs=[DEX + INS]}} {{total=[[ [[d@{hiddenCurrentDexterity}]][d@{hiddenCurrentDexterity}] + [[d@{hiddenCurrentInsight}]][d@{hiddenCurrentInsight}] + @{speed}[baseSpeed] + @{shieldInitiative}[shieldInit] + ?{Modifier|0}[Modifier] ]]}} {{dice1=$[[0]]}} {{dice2=$[[1]]}}">Speed</button></div>
+								<input type="number" name="attr_speed" value="(@{addedSpeed}+@{armorInitiative})" disabled />
 							</div>
 							<div>
-								<div>Added Initiative</div>
-								<input type="number" name="attr_addedInitiative" value="0" />
+								<div>Added Speed</div>
+								<input type="number" name="attr_addedSpeed" value="0" />
 							</div>
 							<div>
-								<div>Defense</div>
-								<input type="number" name="attr_defense" value="(@{hiddenDefense})" disabled />
+								<div>Evasion</div>
+								<input type="number" name="attr_evasion" value="(@{hiddenEvasion})" disabled />
 							</div>
 							<div>
-								<div>Added Defense</div>
-								<input type="number" name="attr_addedDefense" value="0" />
-								<input type="hidden" name="attr_hiddenDefense" value="0" />
+								<div>Added Evasion</div>
+								<input type="number" name="attr_addedEvasion" value="0" />
+								<input type="hidden" name="attr_hiddenEvasion" value="0" />
 							</div>
 							<div>
-								<div>Magic Defense</div>
-								<input type="number" name="attr_magicDefense" value="(@{hiddenMagicDefense})" disabled />
+								<div>Resolve</div>
+								<input type="number" name="attr_resolve" value="(@{hiddenResolve})" disabled />
 							</div>
 							<div>
-								<div>Added Magical Def.</div>
-								<input type="number" name="attr_addedMagicDefense" value="0" />
-								<input type="hidden" name="attr_hiddenMagicDefense" value="0" />
+								<div>Added Resolve</div>
+								<input type="number" name="attr_addedResolve" value="0" />
+								<input type="hidden" name="attr_hiddenResolve" value="0" />
 							</div>
 						</div>
 					</div>
@@ -1326,6 +1326,13 @@
 							<option value="Ranged">Ranged</option>
 						</select>
 					</div>
+					<div class="inline-display">
+						AP <select name="attr_ap">
+							<option value="1" selected="selected">1</option>
+							<option value="2">2</option>
+							<option value="3">3</option>
+						</select>
+					</div>
 					<div>Description <br /><textarea name="attr_mainWeaponDescription"></textarea></div>
 				</div>
 				<div class="weapon no-frame half-width">
@@ -1491,7 +1498,7 @@
 		<div class="charArmor frame">
 			<div class="label-button-display">
 				<label class="button-label">Armor</label>
-				<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Armor}} {{name=@{armorName}}} {{genericType=@{armorMartial}}} {{genericParam1=Defense Bonus}} {{genericValue1=@{armorDefense}}} {{genericParam2=Magic Def. Bonus}} {{genericValue2=@{armorResist}}} {{genericParam3=Initiative Mod.}} {{genericValue3=@{armorInitiative}}} {{desc=@{armorDescription}}}"></button>
+				<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Armor}} {{name=@{armorName}}} {{genericType=@{armorMartial}}} {{genericParam1=Evasion Bonus}} {{genericValue1=@{armorEvasion}}} {{genericParam2=Magic Def. Bonus}} {{genericValue2=@{armorResist}}} {{genericParam3=Initiative Mod.}} {{genericValue3=@{armorInitiative}}} {{desc=@{armorDescription}}}"></button>
 			</div>
 			<div class="clearfloat"></div>
 			<div class="inline-display">
@@ -1503,7 +1510,7 @@
 				<span class="width150">Armor Initiative</span> <input type="number" name="attr_armorInitiative" value="0" />
 			</div>
 			<div class="inline-display">
-				<span class="width255">Bonus Defense</span> <input type="text" name="attr_armorDefense" value="+0" />
+				<span class="width255">Bonus Evasion</span> <input type="text" name="attr_armorEvasion" value="+0" />
 				&nbsp;
 				<span class="width365">Bonus Magic Defense</span> <input type="text" name="attr_armorResist" value="+0" />
 			</div>
@@ -1524,7 +1531,7 @@
 		<div class="charShield frame">
 			<div class="label-button-display">
 				<label class="button-label">Shield (Defensive Settings)</label>
-				<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Shield}} {{name=@{shieldName}}} {{genericType=@{shieldMartial}}} {{genericParam1=Defense Bonus}} {{genericValue1=@{shieldDefense}}} {{genericParam2=Magic Def. Bonus}} {{genericValue2=@{shieldResist}}} {{genericParam3=Initiative Mod.}} {{genericValue3=@{shieldInitiative}}} {{desc=@{shieldDescription}}}"></button>
+				<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Shield}} {{name=@{shieldName}}} {{genericType=@{shieldMartial}}} {{genericParam1=Evasion Bonus}} {{genericValue1=@{shieldEvasion}}} {{genericParam2=Magic Def. Bonus}} {{genericValue2=@{shieldResist}}} {{genericParam3=Initiative Mod.}} {{genericValue3=@{shieldInitiative}}} {{desc=@{shieldDescription}}}"></button>
 			</div>
 			<div class="clearfloat"></div>
 			<div class="inline-display">
@@ -1536,7 +1543,7 @@
 				<span class="width150">Shield Initiative</span> <input type="number" name="attr_shieldInitiative" value="0" />
 			</div>
 			<div class="inline-display">
-				<span class="width255">Bonus Defense</span> <input type="text" name="attr_shieldDefense" value="+0" />
+				<span class="width255">Bonus Evasion</span> <input type="text" name="attr_shieldEvasion" value="+0" />
 				&nbsp;
 				<span class="width365">Bonus Magic Defense</span> <input type="text" name="attr_shieldResist" value="+0" />
 			</div>
@@ -1643,7 +1650,7 @@
 				<input type="checkbox" class="sheet-arrow rightfloat" name="attr_spareEquipHide" checked /><span class="rightfloat"></span>
 				<div class="inline-display">
 					Name <input type="text" name="attr_spareEquipName" value="" />
-					<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Spare @{spareEquipType} @{spareEquipMartial}}} {{name=@{spareEquipName}}} {{genericParam1=Defense Bonus}} {{genericValue1=@{spareEquipDefense}}} {{genericParam2=Magic Def. Bonus}} {{genericValue2=@{spareEquipResist}}} {{genericParam3=Initiative Mod.}} {{genericValue3=@{spareEquipInitiative}}} {{desc=@{spareEquipDescription}}}"></button>
+					<button class="button-fix" type="roll" value="&{template:Generic} {{charName=@{character_name}}} {{genericTitle=Backpack}} {{genericType=Spare @{spareEquipType} @{spareEquipMartial}}} {{name=@{spareEquipName}}} {{genericParam1=Evasion Bonus}} {{genericValue1=@{spareEquipEvasion}}} {{genericParam2=Magic Def. Bonus}} {{genericValue2=@{spareEquipResist}}} {{genericParam3=Initiative Mod.}} {{genericValue3=@{spareEquipInitiative}}} {{desc=@{spareEquipDescription}}}"></button>
 				</div>
 				<div class="swap-btn-equip text-center">
 					<input class="swap-toggle" type="hidden" name="attr_spareEquipToggleSwapBtn" value="" />
@@ -1663,7 +1670,7 @@
 					<span class="spare-equipments-initiative text-center">Equipment Initiative <input type="number" name="attr_spareEquipInitiative" value="0" /></span>
 				</div>
 				<div class="inline-display sheet-hidden-flex">
-					<span class="width255">Bonus Defense</span> <input type="text" name="attr_spareEquipDefense" value="+0" />
+					<span class="width255">Bonus Evasion</span> <input type="text" name="attr_spareEquipEvasion" value="+0" />
 					<span class="width365">Bonus Magic Defense</span> <input type="text" name="attr_spareEquipResist" value="+0" />
 				</div>
 				<div class="sheet-hidden-content">
